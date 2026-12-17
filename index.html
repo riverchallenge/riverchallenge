@@ -36,7 +36,7 @@ nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end;scrollb
 nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;color:var(--mut)}
 nav a:hover{color:var(--lime)}
 header .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
-@media(max-width:1100px){nav{display:none}header .w{justify-content:space-between}}
+@media(max-width:1180px){nav{display:none}header .w{justify-content:space-between}}
 
 /* hero */
 .hero{position:relative;padding:0;background:linear-gradient(160deg,#0d0d0d 30%,#3a1206 70%,#a3260f);overflow:hidden}
@@ -103,6 +103,30 @@ header .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
 .chips span{border:1px solid #444;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .direct p{color:var(--mut);margin:16px 0 0;font-size:15px}
 @media(max-width:760px){.cgrid{grid-template-columns:1fr}.cat{aspect-ratio:5/4}}
+
+
+/* estandares */
+.std h2{margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #444;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);color:#0d0d0d;border-color:var(--lime)}
+.tabs button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.sc{background:var(--card);border-radius:18px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.sc h3{font-size:44px;color:var(--lime)}
+.sc .tg{color:var(--or);font-weight:700;font-size:14px;margin-bottom:4px}
+.sc .ph{color:var(--mut);margin:12px 0 0;border-left:3px solid var(--or);padding-left:14px}
+.sc h4{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:700}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wg div{background:#0d0d0d;border-radius:12px;padding:12px 14px}
+.wg small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.wg b{font-family:Anton,sans-serif;font-weight:400;font-size:30px}
+.wg b i{font-style:normal;color:var(--or);font-size:22px;margin:0 4px}
+.sk{list-style:none;margin:0;padding:0}
+.sk li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.sk li span:last-child{color:var(--lime);font-weight:700;text-align:right}
+.sc .cta{grid-column:1/-1;align-items:center}
+.sc .cta small{color:var(--mut);font-size:14px}
+@media(max-width:760px){.sc{grid-template-columns:1fr;padding:22px}}
 
 /* prices */
 .prices{background:linear-gradient(150deg,var(--or),var(--red));color:#fff}
@@ -188,7 +212,7 @@ footer img{height:26px;width:auto}
  <div class="w">
   <a href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="RIVER CHALLENGE" width="121" height="30"></a>
   <nav>
-   <a href="#evento">El evento</a><a href="#como">Cómo funciona</a><a href="#categorias">Categorías</a><a href="#inscripciones">Inscripciones</a><a href="#premios">Premios</a><a href="#reglamento">Reglamento</a><a href="#marcas">Marcas</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+   <a href="#evento">El evento</a><a href="#como">Cómo funciona</a><a href="#categorias">Categorías</a><a href="#estandares">Estándares</a><a href="#inscripciones">Inscripciones</a><a href="#premios">Premios</a><a href="#reglamento">Reglamento</a><a href="#marcas">Marcas</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
   </nav>
   <a class="btn" href="#inscripciones">Inscríbete</a>
  </div>
@@ -281,6 +305,15 @@ footer img{height:26px;width:auto}
    <div class="chips"><span>RX Masters 35+</span><span>Scaled</span><span>Scaled Teens 14–16</span><span>Scaled Masters 35+ y 45+</span><span>Parejas mixtas Intermedio</span><span>Parejas mixtas Principiante</span></div>
    <p>Estas categorías no hacen el OPEN: te inscribes y compites directamente en abril. Las edades se cuentan al 10 de abril de 2027.</p>
   </div>
+ </div>
+</section>
+
+<section class="std" id="estandares">
+ <div class="w">
+  <h2>Estándares de competencia por categoría</h2>
+  <p class="lead">Toca tu categoría para ver sus pesos y skills. Pesos en libras, hombre / mujer.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="sc" id="sc" role="tabpanel"></div>
  </div>
 </section>
 
@@ -398,6 +431,14 @@ const F=[
  ['¿Cómo sé qué categoría me toca?','Mira los estándares y pesos de cada categoría en nuestro Instagram. Si puedes hacer los movimientos y pesos de una categoría con buena técnica, esa es la tuya.'],
  ['Mi categoría no hace el OPEN. ¿Qué hago?','RX Masters 35+, Scaled, Scaled Teens, Scaled Masters y las parejas mixtas se inscriben directo a la final del 10 y 11 de abril.'],
  ['¿Puedo ir a ver la final?','Sí. La final es un festival abierto al público, con feria de marcas y comida durante los dos días.']];
+
+const S=[{"n": "RX", "t": "Individual", "p": "Cargas altas, movimientos avanzados y volúmenes exigentes. Aquí se compite al máximo nivel.", "w": [["155", "105"], ["205", "135"], ["315", "225"], ["70", "50"]], "s": [["TOES-TO-BAR", "SÍ"], ["PULL-UPS", "CHEST TO BAR"], ["MUSCLE-UPS", "RING & BAR"], ["HANDSTAND", "HSPU + WALK"], ["ROPE CLIMB", "LEGLESS"], ["SALTO DE CUERDA", "DOUBLE CROSSOVERS"], ["BOX JUMP OVER", "30\""], ["KB SWING", "70 / 55 LB"], ["SWIM + RUN", "SÍ"]], "o": true}, {"n": "RX Masters 35+", "t": "Masters · individual", "p": "Dominio técnico, cargas altas y madurez deportiva. Estándares completos, sin atajos.", "w": [["115", "95"], ["185", "115"], ["275", "185"], ["70", "50"]], "s": [["TOES-TO-BAR", "SÍ"], ["PULL-UPS", "C2B (SOLO H)"], ["MUSCLE-UPS", "RING & BAR (SOLO H)"], ["HANDSTAND", "HSPU + WALK"], ["ROPE CLIMB", "SÍ"], ["SALTO DE CUERDA", "DOUBLE UNDERS"], ["BOX JUMP OVER", "30\""], ["KB SWING", "70 LB / 20 KG"], ["SWIM + RUN", "SÍ"]], "o": false}, {"n": "Intermedio", "t": "Individual", "p": "Base sólida y un reto real sin llegar todavía a RX. Técnica, resistencia e intensidad constante.", "w": [["95", "65"], ["115", "85"], ["225", "145"], ["50", "35"]], "s": [["TOES-TO-BAR", "SÍ"], ["PULL-UPS", "SÍ"], ["HANDSTAND", "HSPU + WALK"], ["ROPE CLIMB", "SÍ"], ["SALTO DE CUERDA", "DOUBLE UNDERS"], ["BOX JUMP OVER", "30\""], ["KB SWING", "20 / 16 KG"], ["SWIM + RUN", "SÍ"]], "o": true}, {"n": "Principiante", "t": "Individual", "p": "Ya dominas los fundamentos. Este es tu primer paso hacia un nivel más competitivo.", "w": [["65", "45"], ["95", "55"], ["135", "105"], ["25", "15"]], "s": [["CORE", "KNEES OVER HIPS"], ["SALTO DE CUERDA", "SINGLE UNDERS"], ["BOX JUMP OVER", "24 / 20\""], ["KB SWING", "16 / 10 KG"], ["SWIM + RUN", "SÍ"]], "o": true}, {"n": "Scaled", "t": "Individual", "p": "Tu primera experiencia competitiva. Técnica y ritmo antes que carga o skills avanzados.", "w": [["45", "35"], ["95", "55"], ["135", "105"], ["25", "15"]], "s": [["CORE", "SIT-UPS"], ["SALTO DE CUERDA", "SINGLE UNDERS"], ["BOX JUMP OVER", "20\""], ["CARRERA", "SÍ"], ["NATACIÓN", "NO INCLUIDA"]], "o": false}, {"n": "Scaled Teens", "t": "Scaled · 14–16 años", "p": "La nueva generación: técnica, control y seguridad antes que cargas altas.", "w": [["65", "45"], ["95", "55"], ["135", "105"], ["35", "25"]], "s": [["TOES-TO-BAR", "SÍ"], ["PULL-UPS", "SÍ"], ["SALTO DE CUERDA", "DOUBLE UNDERS"], ["BOX JUMP OVER", "24\""], ["KB SWING", "16 / 10 KG"], ["CARRERA", "SÍ"], ["NATACIÓN", "NO INCLUIDA"]], "o": false}, {"n": "Scaled Masters", "t": "Scaled · 35+ / 45+", "p": "Compite con técnica y control, sin skills avanzados. Desafío, motivación y disfrute.", "w": [["65", "45"], ["95", "55"], ["135", "105"], ["35", "25"]], "s": [["CORE", "KNEES OVER HIPS"], ["SALTO DE CUERDA", "SINGLE UNDERS"], ["BOX JUMP OVER", "24 / 20\""], ["KB SWING", "16 / 10 KG"], ["CARRERA", "SÍ"], ["NATACIÓN", "NO INCLUIDA"]], "o": false}, {"n": "Parejas Intermedio", "t": "Mixtas · intermedio", "p": "Duplas con experiencia: cargas medias, movimientos técnicos y estrategia en cada WOD.", "w": [["95", "65"], ["115", "85"], ["225", "145"], ["50", "35"]], "s": [["TOES-TO-BAR", "SÍ"], ["PULL-UPS", "CHEST TO BAR"], ["HANDSTAND", "HSPU + WALK"], ["ROPE CLIMB", "SÍ"], ["SALTO DE CUERDA", "DOUBLE UNDERS"], ["BOX JUMP OVER", "30\""], ["KB SWING", "20 / 16 KG"], ["SWIM + RUN", "SÍ"]], "o": false}, {"n": "Parejas Principiante", "t": "Mixtas · principiante", "p": "Su primera competencia juntos. Sincronía, trabajo en equipo y buena técnica.", "w": [["65", "45"], ["95", "55"], ["135", "105"], ["35", "15"]], "s": [["CORE", "KNEES OVER HIPS"], ["SALTO DE CUERDA", "SINGLE UNDERS"], ["BOX JUMP OVER", "30\""], ["KB SWING", "16 / 10 KG"], ["SWIM + RUN", "SÍ"]], "o": false}],O='https://events.pukiebook.com/event/1002/register',FI='https://events.pukiebook.com/event/1010/register',L=['Snatch','Clean & jerk','Deadlift','Mancuerna'];
+const tb=document.getElementById('tabs'),sc=document.getElementById('sc');
+tb.innerHTML=S.map((c,i)=>`<button role="tab" id="t${i}" aria-selected="false">${c.n}</button>`).join('');
+const show=i=>{const c=S[i];tb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));
+sc.innerHTML=`<div><div class="tg">${c.t}</div><h3>${c.n}</h3><p class="ph">${c.p}</p><h4 style="margin-top:24px">Pesos de trabajo (lb, H / M)</h4><div class="wg">${c.w.map(([h,m],k)=>`<div><small>${L[k]}</small><b>${h}<i>/</i>${m}</b></div>`).join('')}</div></div><div><h4>Skills</h4><ul class="sk">${c.s.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul></div><div class="cta">${c.o?`<a class="btn" href="${O}" target="_blank" rel="noopener">Inscríbete al OPEN</a><small>Esta categoría se clasifica en THE OPEN.</small>`:`<a class="btn fin" href="${FI}" target="_blank" rel="noopener">Inscríbete a la FINAL</a><small>Esta categoría va directo a la final.</small>`}</div>`;};
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1))});
+show(0);
 document.getElementById('faq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
 </script>
