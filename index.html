@@ -73,6 +73,12 @@ header .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
 .stats small{color:var(--mut);font-size:14px}
 @media(max-width:760px){.intro .w{grid-template-columns:1fr;gap:30px}}
 
+
+.gal{grid-column:1/-1;grid-auto-flow:dense;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:220px;gap:12px;margin-top:50px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.gal .t{grid-row:span 2}.gal .wd{grid-column:span 2}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}.gal .wd{grid-column:span 2}.gal .cf{grid-row:auto;grid-column:span 2}}
+
 /* how */
 .how{background:var(--lime);color:#0d0d0d}
 .how h2{margin-bottom:34px}
@@ -250,6 +256,13 @@ footer img{height:26px;width:auto}
    <div class="stat"><b>200</b><span>atletas en el OPEN en línea</span></div>
    <div class="stat"><b>600+</b><span>espectadores en los 2 días</span></div>
    <small>Cifras de la edición 2026.</small>
+  </div>
+  <div class="gal">
+   <img class="t" src="img/g_lift.jpg" alt="Atleta con la barra sobre la cabeza en la arena techada"  loading="lazy">
+   <img class="wd" src="img/g_staff.jpg" alt="Equipo de staff y jueces del RIVER CHALLENGE" loading="lazy">
+   <img class="t" src="img/g_remo.jpg" alt="Atletas en remo durante la final" style="object-position:70% center" loading="lazy">
+   <img class="t cf" src="img/g_campo.jpg" alt="Prueba de carrera en el campo rodeado de selva" style="object-position:center 80%" loading="lazy">
+   <img class="wd" src="img/g_piscina.jpg" alt="Remos junto a la piscina antes de la prueba" loading="lazy">
   </div>
  </div>
 </section>
