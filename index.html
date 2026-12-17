@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIVER CHALLENGE 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--ink:#f4f4ef;--mut:#b9b9b0;--lime:#D6FF00;--or:#FD6F15;--red:#e8341c;--card:#181816;--line:#2c2c28}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,6vw,56px)}
+h3{font-size:24px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.serif{font-family:"Instrument Serif",serif}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--lime);color:#0d0d0d;font-weight:700;text-decoration:none;font-size:17px}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.fin{background:var(--or);color:#fff}
+.prices .btn.fin{background:#0d0d0d;color:var(--lime)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;height:68px}
+header img{height:30px;width:auto}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;color:var(--mut)}
+nav a:hover{color:var(--lime)}
+header .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
+@media(max-width:860px){nav{display:none}header .w{justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;padding:0;background:linear-gradient(160deg,#0d0d0d 30%,#3a1206 70%,#a3260f);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;min-height:min(760px,calc(100vh - 68px))}
+.hero .txt{padding:50px 0}
+.hero .logo{width:min(520px,100%);height:auto;aspect-ratio:825/204}
+.ed{display:inline-block;margin:22px 0 6px;color:var(--or);font-weight:700;font-size:18px}
+.open{width:min(300px,70%);margin:10px 0 0 -6px}
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 30px;max-width:560px}
+.dates div{border-left:3px solid var(--lime);padding:4px 0 4px 14px}
+.dates b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:15px;color:var(--lime);letter-spacing:.02em}
+.dates span{display:block;font-family:"Instrument Serif",serif;font-size:clamp(28px,3.6vw,40px);line-height:1.05}
+.dates small{color:var(--mut);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ph{align-self:stretch;position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.deco{position:absolute;opacity:.9;pointer-events:none}
+@media(max-width:760px){.deco{display:none}}
+@media(max-width:760px){
+ .hero .w{grid-template-columns:1fr;min-height:0}
+ .hero .ph{order:-1;height:56vh;margin:0 -20px}
+ .hero .ph img{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+ .hero .txt{padding:0 0 50px;margin-top:-80px;position:relative}
+}
+
+/* intro */
+.intro .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start}
+.intro p{color:var(--mut);margin:18px 0 0}
+.intro p strong{color:var(--ink)}
+.stats{display:grid;gap:14px}
+.stat{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.stat b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(52px,8vw,84px);line-height:1;color:var(--lime);min-width:3.2ch}
+.stat span{font-size:18px}
+.stats small{color:var(--mut);font-size:14px}
+@media(max-width:760px){.intro .w{grid-template-columns:1fr;gap:30px}}
+
+/* how */
+.how{background:var(--lime);color:#0d0d0d}
+.how h2{margin-bottom:34px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.step{background:#0d0d0d;color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.step img{height:240px;width:100%;object-fit:cover}
+.step .in{padding:26px}
+.step .k{font-family:Anton,sans-serif;font-size:15px;color:var(--or)}
+.step h3{font-size:34px;margin:4px 0 6px}
+.step .when{font-family:"Instrument Serif",serif;font-size:28px;color:var(--lime);line-height:1.1}
+.step ul{margin:16px 0 0;padding:0;list-style:none}
+.step li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.step li b{color:var(--lime);font-weight:600}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* categories */
+.cats h2{margin-bottom:10px}
+.lead{color:var(--mut);margin:0 0 34px;max-width:680px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cat{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#222}
+.cat img{width:100%;height:100%;object-fit:cover}
+.cat div{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.cat h3{font-size:34px;color:var(--lime)}
+.cat p{margin:4px 0 0;font-size:15px}
+.direct{margin-top:26px;background:var(--card);border-radius:18px;padding:26px}
+.direct h3{color:var(--or);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid #444;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.direct p{color:var(--mut);margin:16px 0 0;font-size:15px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}.cat{aspect-ratio:5/4}}
+
+/* prices */
+.prices{background:linear-gradient(150deg,var(--or),var(--red));color:#fff}
+.prices .lead{color:#fff4ec;margin-top:12px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pbox{background:rgba(13,13,13,.9);border-radius:18px;padding:26px}
+.pbox h3{font-size:30px}
+.pbox .sub{color:var(--mut);font-size:15px;margin:2px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.row .n{font-weight:700}
+.row .d{grid-column:1;color:var(--mut);font-size:15px}
+.row .p{grid-row:1/3;grid-column:2;font-family:Anton,sans-serif;font-size:42px;color:var(--lime);line-height:1}
+.row.off{opacity:.45}.row.off .p{text-decoration:line-through;color:var(--ink)}
+.row.now{background:rgba(214,255,0,.08);margin:0 -12px;padding:14px 12px;border-radius:10px;border-top-color:transparent}
+.row .tag{display:inline-block;background:var(--lime);color:#0d0d0d;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+.incl{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.incl p{margin:0;max-width:640px}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+
+/* prizes */
+.prz h2{margin-bottom:10px}
+.pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pc{background:var(--card);border-radius:16px;padding:20px}
+.pc h3{font-size:22px;margin-bottom:12px}
+.pc .t{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.pl{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.pl i{font-style:normal;color:var(--mut);font-size:14px;width:2em}
+.pl b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--lime)}
+.pl:first-of-type b{font-size:40px}
+.przn{color:var(--mut);font-size:15px;margin-top:18px}
+@media(max-width:1000px){.pr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sponsors */
+.spons{border-top:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.brands{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.brands div{flex:1 1 200px;border:1px solid var(--line);border-radius:14px;padding:22px;font-family:Anton,sans-serif;font-size:26px}
+.brands small{display:block;font-family:Barlow,sans-serif;color:var(--mut);font-size:14px;margin-top:4px}
+.sell{background:var(--card);border-radius:18px;padding:26px}
+.sell p{color:var(--mut);margin:10px 0 18px}
+.sell .row .p{font-size:34px}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}}
+
+/* faq */
+.faq h2{margin-bottom:24px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 36px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:28px;color:var(--lime)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut);max-width:760px}
+
+/* contact */
+.contact{background:var(--lime);color:#0d0d0d;position:relative;overflow:hidden}
+.contact .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.contact p{margin:14px 0 0;font-size:19px;max-width:560px}
+.links{display:flex;flex-direction:column;gap:12px}
+.contact .btn{background:#0d0d0d;color:var(--lime)}
+.contact .btn.o{background:transparent;color:#0d0d0d;border-color:#0d0d0d}
+@media(max-width:760px){.contact .w{grid-template-columns:1fr}}
+footer{padding:36px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer img{height:26px;width:auto}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <a href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="RIVER CHALLENGE" width="121" height="30"></a>
+  <nav>
+   <a href="#evento">El evento</a><a href="#como">Cómo funciona</a><a href="#categorias">Categorías</a><a href="#inscripciones">Inscripciones</a><a href="#premios">Premios</a><a href="#marcas">Marcas</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn" href="#inscripciones">Inscríbete</a>
+ </div>
+</header>
+
+<section class="hero" id="inicio">
+ <img class="deco" src="img/palm.png" alt="" style="left:10px;bottom:14px;width:70px">
+ <div class="w">
+  <div class="txt">
+   <img class="logo" src="img/logo.png" alt="RIVER CHALLENGE" width="825" height="204">
+   <div class="ed">7ma edición · Santo Domingo, Ecuador</div>
+   <img class="open" src="img/open.png" alt="THE OPEN">
+   <div class="dates">
+    <div><b>THE OPEN · EN LÍNEA</b><span>14–31 ene 2027</span><small>Clasificatorio desde tu box</small></div>
+    <div><b>LA FINAL · PRESENCIAL</b><span>10–11 abr 2027</span><small>Fitness Festival, 2 días</small></div>
+   </div>
+   <div class="cta">
+    <a class="btn" href="https://events.pukiebook.com/event/1002/register" target="_blank" rel="noopener">Inscríbete al OPEN</a>
+    <a class="btn fin" href="https://events.pukiebook.com/event/1010/register" target="_blank" rel="noopener">Inscríbete a la FINAL</a>
+   </div>
+  </div>
+  <div class="ph"><img src="img/hero.jpg" alt="Atleta haciendo handstand walk en la final del RIVER CHALLENGE"></div>
+ </div>
+</section>
+
+<section class="intro" id="evento">
+ <div class="w">
+  <div>
+   <h2>La competencia de fitness de Santo Domingo</h2>
+   <p>RIVER CHALLENGE es una competencia de CrossFit con dos partes. Primero <strong>THE OPEN</strong>, un clasificatorio en línea: entrenas y grabas los WODs en tu box, estés donde estés. Después <strong>la final</strong>, dos días presenciales en Santo Domingo, Ecuador, junto a una feria con marcas, comida y música.</p>
+   <p>Hay categorías para todos los niveles, desde quien compite por primera vez hasta RX, más Masters, Teens y parejas mixtas.</p>
+  </div>
+  <div class="stats">
+   <div class="stat"><b>200</b><span>atletas en la final presencial</span></div>
+   <div class="stat"><b>200</b><span>atletas en el OPEN en línea</span></div>
+   <div class="stat"><b>600+</b><span>espectadores en los 2 días</span></div>
+   <small>Cifras de la edición 2026.</small>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="como">
+ <div class="w">
+  <h2>Cómo funciona</h2>
+  <div class="steps">
+   <div class="step">
+    <img src="img/intermedio.jpg" alt="Atleta haciendo snatch" style="object-position:center 30%">
+    <div class="in">
+     <div class="k">PASO 1</div>
+     <h3>THE OPEN</h3>
+     <div class="when">14 al 31 de enero 2027 · en línea</div>
+     <ul>
+      <li><b>3 WODs:</b> 2.1, 2.2 y 2.3. Se publican uno por semana, los jueves.</li>
+      <li><b>Dónde:</b> en tu box o gimnasio, con un juez que firme la hoja de jueceo.</li>
+      <li><b>Video:</b> un solo plano, horizontal, subido a YouTube.</li>
+      <li><b>Cierre:</b> videos y scores de todos los WODs hasta el domingo 31 de enero, 6:00 p.m.</li>
+      <li><b>Clasificación:</b> los mejores de cada categoría pasan a la final.</li>
+     </ul>
+    </div>
+   </div>
+   <div class="step">
+    <img src="img/natacion.jpg" alt="Atleta nadando en la final" style="object-position:center 40%">
+    <div class="in">
+     <div class="k">PASO 2</div>
+     <h3>LA FINAL · FITNESS FESTIVAL</h3>
+     <div class="when">Sábado 10 y domingo 11 de abril 2027</div>
+     <ul>
+      <li><b>Dónde:</b> Santo Domingo, Ecuador.</li>
+      <li><b>Formato:</b> 2 días de pruebas presenciales, que pueden incluir piscina, carrera, gimnásticos y halterofilia.</li>
+      <li><b>Pruebas:</b> se anuncian unas 2 semanas antes del evento.</li>
+      <li><b>Festival:</b> feria con stands de marcas y comida, abierta al público.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cats" id="categorias">
+ <div class="w">
+  <h2>Categorías</h2>
+  <p class="lead">Las categorías individuales Principiante, Intermedio y RX se clasifican en THE OPEN. Hay rama de hombres y de mujeres en cada una.</p>
+  <div class="cgrid">
+   <div class="cat"><img src="img/principiante.jpg" alt="Atleta principiante saltando un tronco"><div><h3>Principiante</h3><p>Tu primera competencia. Movimientos básicos y pesos accesibles.</p></div></div>
+   <div class="cat"><img src="img/intermedio.jpg" alt="Atleta intermedio con barra"><div><h3>Intermedio</h3><p>Ya dominas lo básico y quieres más carga y gimnásticos.</p></div></div>
+   <div class="cat"><img src="img/rx.jpg" alt="Atleta RX haciendo handstand walk"><div><h3>RX</h3><p>Pesos y movimientos de alto nivel. Por el premio más grande.</p></div></div>
+  </div>
+  <div class="direct">
+   <h3>Inscripción directa a la final</h3>
+   <div class="chips"><span>RX Masters 35+</span><span>Scaled</span><span>Scaled Teens 14–16</span><span>Scaled Masters 35+ y 45+</span><span>Parejas mixtas Intermedio</span><span>Parejas mixtas Principiante</span></div>
+   <p>Estas categorías no hacen el OPEN: te inscribes y compites directamente en abril. Las edades se cuentan al 10 de abril de 2027.</p>
+  </div>
+ </div>
+</section>
+
+<section class="prices" id="inscripciones">
+ <div class="w">
+  <h2>Inscripciones</h2>
+  <p class="lead">Todo se hace en Pukiebook. Mientras antes te inscribas, menos pagas. A cada precio se suman los servicios de la plataforma. Se acepta tarjeta internacional.</p>
+  <div class="pgrid">
+   <div class="pbox">
+    <h3>THE OPEN</h3>
+    <div class="sub">Principiante, Intermedio y RX</div>
+    <div class="row off"><span class="n">Preventa</span><span class="d">Cerró el 30 de noviembre</span><span class="p">$7</span></div>
+    <div class="row now"><span class="n">1ª etapa<span class="tag">Ahora</span></span><span class="d">Hasta el 31 de diciembre</span><span class="p">$10</span></div>
+    <div class="row"><span class="n">2ª etapa</span><span class="d">Del 1 al 14 de enero</span><span class="p">$15</span></div>
+   </div>
+   <div class="pbox">
+    <h3>LA FINAL</h3>
+    <div class="sub">Clasificados del OPEN y categorías directas</div>
+    <div class="row off"><span class="n">Preventa</span><span class="d">Cerró el 30 de noviembre</span><span class="p">$65</span></div>
+    <div class="row now"><span class="n">1ª etapa<span class="tag">Ahora</span></span><span class="d">Hasta el domingo 28 de febrero</span><span class="p">$70</span></div>
+    <div class="row"><span class="n">2ª etapa</span><span class="d">Del 1 al 14 de marzo</span><span class="p">$80</span></div>
+   </div>
+  </div>
+  <div class="incl">
+   <p>Precios en dólares (USD). Si cancelas tu inscripción a la final, se devuelve el 50% hasta el 12 de marzo de 2027; desde el 13 de marzo no hay devoluciones.</p>
+   <div class="cta"><a class="btn" href="https://events.pukiebook.com/event/1002/register" target="_blank" rel="noopener">Inscríbete al OPEN</a><a class="btn fin" href="https://events.pukiebook.com/event/1010/register" target="_blank" rel="noopener">Inscríbete a la FINAL</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="prz" id="premios">
+ <div class="w">
+  <h2>Premios en efectivo</h2>
+  <p class="lead">Más de $4.550 en efectivo, iguales para hombres y mujeres, además de premios de nuestras marcas aliadas.</p>
+  <div class="pr" id="pr"></div>
+  <p class="przn">Montos en USD por categoría de la final.</p>
+ </div>
+</section>
+
+<section class="spons" id="marcas">
+ <div class="w sgrid">
+  <div>
+   <h2>Marcas que nos acompañan</h2>
+   <div class="brands">
+    <div>Kiwi Limón Helado<small>Patrocinador Elite</small></div>
+    <div>Leather-Fit<small>Patrocinador Pro · cinturones de premio</small></div>
+   </div>
+  </div>
+  <div class="sell">
+   <h3>¿Quieres tu marca en el evento?</h3>
+   <p>Tenemos paquetes de patrocinio y stands en la feria de la final. Para un stand se reserva con el 50%.</p>
+   <div class="row"><span class="n">Stand 1 día</span><span class="d">Sábado o domingo</span><span class="p">$100</span></div>
+   <div class="row"><span class="n">Stand 2 días</span><span class="d">Sábado y domingo</span><span class="p">$150</span></div>
+   <p style="margin-bottom:0">Escríbenos por Instagram y te enviamos el brochure de patrocinio.</p>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="preguntas">
+ <div class="w">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<section class="contact" id="contacto">
+ <div class="w">
+  <div>
+   <h2>¿Dudas? Escríbenos</h2>
+   <p>Antes de escribir, revisa el reglamento y los estándares en nuestro Instagram. Respondemos por mensaje directo.</p>
+  </div>
+  <div class="links">
+   <a class="btn" href="https://www.instagram.com/river_challenge/" target="_blank" rel="noopener">Instagram @river_challenge</a>
+   <a class="btn o" href="https://linktr.ee/riverchallenge" target="_blank" rel="noopener">linktr.ee/riverchallenge</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <img src="img/logo.png" alt="RIVER CHALLENGE">
+  <span>RIVER CHALLENGE 2027 · 7ma edición · Santo Domingo, Ecuador</span>
+ </div>
+</footer>
+
+<script>
+{
+const P=[
+ ['Principiante','Individual',[150,50]],
+ ['Intermedio','Individual',[300,150]],
+ ['RX','Individual',[700,300,100]],
+ ['Parejas Principiante','Parejas mixtas',[250,100]],
+ ['Parejas Intermedio','Parejas mixtas',[500,200]]];
+document.getElementById('pr').innerHTML=P.map(([n,t,v])=>`<div class="pc"><div class="t">${t}</div><h3>${n}</h3>${v.map((x,i)=>`<div class="pl"><i>${i+1}º</i><b>$${x}</b></div>`).join('')}</div>`).join('');
+const F=[
+ ['¿Puedo hacer el OPEN desde otra ciudad u otro país?','Sí. THE OPEN es en línea: haces los WODs en tu box, grabas el video y lo subes. El pago en Pukiebook acepta tarjeta internacional.'],
+ ['¿Cómo tiene que ser el video?','Un solo plano, sin cortes, en horizontal y subido a YouTube. Al inicio te presentas en voz alta con tu nombre, categoría, WOD y pesos, y muestras las medidas del equipo. La cámara va en diagonal, para que se te vea de lado. Al final muestras la hoja de jueceo firmada.'],
+ ['¿Hasta cuándo puedo subir mis scores?','Puedes subir los videos y scores de cualquiera de los 3 WODs hasta el domingo 31 de enero de 2027 a las 6:00 p.m.'],
+ ['¿Cómo sé qué categoría me toca?','Mira los estándares y pesos de cada categoría en nuestro Instagram. Si puedes hacer los movimientos y pesos de una categoría con buena técnica, esa es la tuya.'],
+ ['Mi categoría no hace el OPEN. ¿Qué hago?','RX Masters 35+, Scaled, Scaled Teens, Scaled Masters y las parejas mixtas se inscriben directo a la final del 10 y 11 de abril.'],
+ ['¿Puedo ir a ver la final?','Sí. La final es un festival abierto al público, con feria de marcas y comida durante los dos días.']];
+document.getElementById('faq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
