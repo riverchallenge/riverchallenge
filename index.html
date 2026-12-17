@@ -141,6 +141,9 @@ header .btn{min-height:40px;padding:0 18px;font-size:15px;flex:none}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
 .brands{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
 .brands div{flex:1 1 200px;border:1px solid var(--line);border-radius:14px;padding:22px;font-family:Anton,sans-serif;font-size:26px}
+.brands figure{flex:1 1 200px;margin:0;background:#fff;border-radius:14px;height:150px;display:flex;align-items:center;justify-content:center;padding:18px}
+.brands figure.dk{background:#1d1d1b;border:1px solid var(--line)}
+.brands figure img{max-height:100%;max-width:100%;object-fit:contain}
 .brands small{display:block;font-family:Barlow,sans-serif;color:var(--mut);font-size:14px;margin-top:4px}
 .sell{background:var(--card);border-radius:18px;padding:26px}
 .sell p{color:var(--mut);margin:10px 0 18px}
@@ -321,9 +324,11 @@ footer img{height:26px;width:auto}
  <div class="w sgrid">
   <div>
    <h2>Marcas que nos acompañan</h2>
-   <div class="brands">
-    <div>Kiwi Limón Helado</div>
-    <div>Leather-Fit</div>
+   <div class="brands" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
+    <figure style="background:#9e3121"><img src="img/sp_lycan.png" alt="Lycan Fitness Equipment"></figure>
+    <figure><img src="img/sp_kiwi.png" alt="Kiwi Limón"></figure>
+    <figure class="dk"><img src="img/sp_leatherfit.png" alt="Leather-Fit"></figure>
+    <figure><img src="img/sp_kinesof.png" alt="Kinesof, movimiento y rehabilitación"></figure>
    </div>
   </div>
   <div class="sell">
